@@ -1,0 +1,28 @@
+{
+  "releases": [
+    {
+      "platform": "android",
+      "version": "1.0.0",
+      "build_number": 1,
+      "file_name": "miracle-vpn-1.0.0.apk",
+      "file_url": "/releases/android/miracle-vpn-1.0.0.apk",
+      "file_size": 42940235,
+      "sha256": "e6a3291cf94439c54c3ec626c93ce708aa0daf2fa300ffab7cae9603004936d1",
+      "release_date": "2026-12-10",
+      "changelog": [],
+      "is_latest": true
+    },
+    {
+      "platform": "windows",
+      "version": "0.1.0",
+      "build_number": 1,
+      "file_name": "MiracleVPN-Setup-0.1.0.exe",
+      "file_url": "/releases/windows/MiracleVPN-Setup-0.1.0.exe",
+      "file_size": 130149067,
+      "sha256": "f4c5f9108c327af381e31d48444a7bb7a80e34c033497a8962edbda828faefdd",
+      "release_date": "2026-12-10",
+      "changelog": [],
+      "is_latest": true
+    }
+  ]
+}

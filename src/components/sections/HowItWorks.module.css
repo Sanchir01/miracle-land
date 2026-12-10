@@ -1,0 +1,42 @@
+.steps {
+  display: grid;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 820px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+
+.step {
+  position: relative;
+}
+
+/* The rail connects the steps: it's a sequence, so it reads left to right. */
+.num {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  color: var(--volt-hi);
+  font: 600 44px/1 var(--display);
+}
+
+.num::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+.step p {
+  margin-top: 10px;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 16px;
+}

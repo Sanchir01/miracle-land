@@ -1,0 +1,71 @@
+.hero {
+  position: relative;
+  padding-block: clamp(56px, 10vw, 128px) clamp(72px, 10vw, 136px);
+  overflow: clip;
+}
+
+/* One soft light source behind the tunnel; nothing else decorative. */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: min(900px, 120vw);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgb(106 92 255 / 0.22), transparent);
+  pointer-events: none;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  gap: 56px;
+  align-items: center;
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 64px;
+  }
+}
+
+.title {
+  font-size: clamp(40px, 7.2vw, 84px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.sub {
+  max-width: 34ch;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: clamp(18px, 1.8vw, 21px);
+  line-height: 1.5;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+@media (max-width: 480px) {
+  .ctas > * {
+    flex: 1 1 100%;
+  }
+}
+
+/* Page-load: the copy settles in once; the tunnel animates on its own. */
+.copy {
+  animation: rise 0.9s var(--ease) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

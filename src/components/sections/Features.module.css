@@ -1,0 +1,32 @@
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+  }
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.item p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.icon {
+  margin-top: 2px;
+  color: var(--volt-hi);
+}

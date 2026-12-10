@@ -1,0 +1,245 @@
+.panel {
+  position: relative;
+  margin: 0;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgb(24 29 46 / 0.9), rgb(18 22 36 / 0.9));
+  box-shadow:
+    0 40px 120px -40px var(--volt-glow),
+    inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--signal);
+  font-weight: 500;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 0 rgb(94 234 212 / 0.5);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.clock {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  margin-block: clamp(28px, 5vw, 44px);
+}
+
+.node {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.node > svg {
+  box-sizing: content-box;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--slate);
+}
+
+.node > span {
+  color: var(--muted);
+}
+
+.server > svg {
+  border-color: rgb(106 92 255 / 0.5);
+  color: var(--volt-hi);
+}
+
+/* The lane spans device → server; the tube is the encrypted part of it. */
+.lane {
+  position: relative;
+  height: 44px;
+  margin: 0 -2px 26px;
+  container-type: inline-size;
+}
+
+.tube {
+  position: absolute;
+  inset: 0 0 0 22%;
+  border: 1px solid rgb(106 92 255 / 0.55);
+  border-right: 0;
+  border-radius: 999px 0 0 999px;
+  background:
+    repeating-linear-gradient(90deg, rgb(106 92 255 / 0.12) 0 2px, transparent 2px 18px),
+    linear-gradient(90deg, rgb(106 92 255 / 0.25), rgb(106 92 255 / 0.08));
+  background-size: 18px 100%, 100% 100%;
+  animation: flow 1.2s linear infinite;
+}
+
+.lock {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  color: var(--volt-hi);
+}
+
+.packet {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 52px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 6px;
+  font: 500 11px/22px ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  text-align: center;
+  opacity: 0;
+  animation: travel 7s linear infinite;
+  animation-delay: calc(var(--i) * var(--step, -1.4s));
+}
+
+/* Narrow lane: three packets spread evenly so they never overlap. */
+@media (max-width: 600px) {
+  .packet {
+    --step: -2.33s;
+    --last: 2;
+    width: 44px;
+    font-size: 10px;
+  }
+
+  .packet:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+.plain,
+.cipher {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.plain {
+  background: #e9ecf5;
+  color: var(--ink);
+  animation: plain 7s linear infinite;
+  animation-delay: inherit;
+}
+
+.cipher {
+  background: var(--volt);
+  color: #fff;
+  opacity: 0;
+  animation: cipher 7s linear infinite;
+  animation-delay: inherit;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  font-size: 13px;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+}
+
+@keyframes travel {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  5%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100cqw - 100%));
+    opacity: 0;
+  }
+}
+
+@keyframes plain {
+  0%,
+  16% {
+    opacity: 1;
+  }
+  22%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cipher {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  22%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes flow {
+  to {
+    background-position: 18px 0, 0 0;
+  }
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 8px rgb(94 234 212 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(94 234 212 / 0);
+  }
+}
+
+/* Still frame: packets parked along the lane, the first one (child 2, after .tube) still readable. */
+@media (prefers-reduced-motion: reduce) {
+  .packet,
+  .plain,
+  .cipher,
+  .tube,
+  .dot {
+    animation: none;
+  }
+
+  .packet {
+    opacity: 1;
+    transform: translateX(calc((100cqw - 100%) * var(--i) / var(--last, 4)));
+  }
+
+  .packet:not(:nth-child(2)) .plain {
+    opacity: 0;
+  }
+
+  .packet:not(:nth-child(2)) .cipher {
+    opacity: 1;
+  }
+}

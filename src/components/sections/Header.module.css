@@ -1,0 +1,38 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgb(35 42 61 / 0.6);
+  background: rgb(9 11 18 / 0.72);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 68px;
+}
+
+.nav {
+  display: none;
+  gap: 32px;
+  font-size: 15px;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+@media (min-width: 860px) {
+  .nav {
+    display: flex;
+  }
+}

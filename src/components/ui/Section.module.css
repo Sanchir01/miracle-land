@@ -1,0 +1,34 @@
+.section {
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+}
+
+.stack .head {
+  max-width: 640px;
+  margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+.split {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 960px) {
+  .split {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
+
+  .split .head {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+}
+
+.lead {
+  margin-top: 18px;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 18px;
+}
